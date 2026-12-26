@@ -14,6 +14,6 @@ export default function parseRss(xml) {
     title: read(item, 'title'),
     link: read(item, 'link'),
     description: read(item, 'description'),
-  }));
+  })).filter(({ link }) => /^https?:\/\//i.test(link));
   return { feed, posts };
 }

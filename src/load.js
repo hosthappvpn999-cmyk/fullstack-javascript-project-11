@@ -7,7 +7,9 @@ export default function loadFeed(url) {
   proxyUrl.searchParams.set('url', url);
   return axios.get(proxyUrl.href, { timeout: 10000 })
     .then(({ data }) => {
-      if (data.status?.http_code >= 400) throw new Error('errors.network');
+      if (data.status?.error || data.status?.http_code >= 400) {
+        throw new Error('errors.network');
+      }
       return parseRss(data.contents);
     });
 }

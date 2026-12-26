@@ -58,9 +58,7 @@ export default function watch(state, form, t) {
 
   const dialog = document.querySelector('dialog');
   dialog.querySelector('a').textContent = t('read');
-  const [cross, close] = dialog.querySelectorAll('button');
-  cross.setAttribute('aria-label', t('close'));
-  close.textContent = t('close');
+  dialog.querySelector('button[value="close"]').textContent = t('close');
 
   subscribe(state.ui, () => {
     const id = state.ui.modalPostId;

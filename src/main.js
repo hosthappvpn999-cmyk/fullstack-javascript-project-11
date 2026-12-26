@@ -18,14 +18,7 @@ const validate = (url, feeds) => string()
   .notOneOf(feeds.map((feed) => feed.url))
   .validate(url);
 
-const state = proxy({
-  form: { status: 'idle', error: null },
-  feeds: [],
-  posts: [],
-  ui: { seenIds: [], modalPostId: null },
-});
-
-const addPosts = (feedId, posts) => {
+const addPosts = (state, feedId, posts) => {
   const links = new Set(state.posts.map((post) => post.link));
   const entries = [];
   posts.forEach((post) => {
@@ -36,28 +29,28 @@ const addPosts = (feedId, posts) => {
   state.posts.unshift(...entries);
 };
 
-const updateFeeds = () => {
+const updateFeeds = (state) => {
   const requests = state.feeds.map(({ id, url }) =>
-    loadFeed(url).then(({ posts }) => addPosts(id, posts)));
-  return Promise.allSettled(requests).then(() => setTimeout(updateFeeds, 5000));
+    loadFeed(url).then(({ posts }) => addPosts(state, id, posts)));
+  return Promise.allSettled(requests).then(() => setTimeout(updateFeeds, 5000, state));
 };
 
-const addFeed = (url) => {
+const addFeed = (state, url) => {
   const feedId = crypto.randomUUID();
   return loadFeed(url).then(({ feed, posts }) => {
     state.feeds.unshift({ id: feedId, url, ...feed });
-    addPosts(feedId, posts);
-    if (state.feeds.length === 1) setTimeout(updateFeeds, 5000);
+    addPosts(state, feedId, posts);
+    if (state.feeds.length === 1) setTimeout(updateFeeds, 5000, state);
   });
 };
 
-const handleSubmit = (event) => {
+const handleSubmit = (state, event) => {
   event.preventDefault();
   if (state.form.status === 'loading') return;
   const url = new FormData(event.currentTarget).get('url');
   Object.assign(state.form, { status: 'loading', error: null });
   validate(url, state.feeds)
-    .then(addFeed)
+    .then((address) => addFeed(state, address))
     .then(() => {
       state.form.status = 'success';
     })
@@ -67,7 +60,7 @@ const handleSubmit = (event) => {
     });
 };
 
-const handlePostClick = (event) => {
+const handlePostClick = (state, event) => {
   const target = event.target.closest('[data-id]');
   if (!target) return;
   const { id } = target.dataset;
@@ -75,12 +68,21 @@ const handlePostClick = (event) => {
   if (target.matches('button')) state.ui.modalPostId = id;
 };
 
-i18next.init({ lng: 'ru', resources: { ru } }).then((t) => {
-  const form = document.querySelector('form[novalidate]');
+const init = (t) => {
+  const state = proxy({
+    form: { status: 'idle', error: null },
+    feeds: [],
+    posts: [],
+    ui: { seenIds: [], modalPostId: null },
+  });
+  const form = document.querySelector('.rss-form');
   watch(state, form, t);
-  form.addEventListener('submit', handleSubmit);
-  document.querySelector('.posts').addEventListener('click', handlePostClick);
+  form.addEventListener('submit', (event) => handleSubmit(state, event));
+  const posts = document.querySelector('.posts');
+  posts.addEventListener('click', (event) => handlePostClick(state, event));
   document.querySelector('dialog').addEventListener('close', () => {
     state.ui.modalPostId = null;
   });
-});
+};
+
+i18next.createInstance().init({ lng: 'ru', resources: { ru } }).then(init);
