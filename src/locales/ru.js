@@ -9,6 +9,9 @@ export default {
     },
     feeds: 'Фиды',
     posts: 'Посты',
+    preview: 'Просмотр',
+    read: 'Читать полностью',
+    close: 'Закрыть',
     success: 'RSS успешно загружен',
   },
 };

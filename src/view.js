@@ -23,13 +23,23 @@ const renderFeed = (feed) => {
   return item;
 };
 
-const renderPost = (post) => {
+const renderPost = (post, seen, t) => {
   const item = element('li', 'flex items-center justify-between gap-3 px-4 py-3');
-  const link = element('a', 'font-bold text-blue-700 hover:underline', post.title);
+  const link = element('a', 'wrap-anywhere text-blue-700 hover:underline', post.title);
+  link.classList.add(seen ? 'font-normal' : 'font-bold');
+  link.dataset.id = post.id;
+  link.dataset.seen = String(seen);
   link.href = post.link;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
-  item.append(link);
+  const button = element(
+    'button',
+    'rounded border border-blue-600 px-3 py-1 text-sm text-blue-600 hover:bg-blue-600 hover:text-white',
+    t('preview'),
+  );
+  button.dataset.id = post.id;
+  button.type = 'button';
+  item.append(link, button);
   return item;
 };
 
@@ -41,7 +51,33 @@ export default function watch(state, form, t) {
   const posts = document.querySelector('.posts');
 
   subscribe(state.feeds, () => renderList(feeds, t('feeds'), state.feeds, renderFeed));
-  subscribe(state.posts, () => renderList(posts, t('posts'), state.posts, renderPost));
+  subscribe(state.posts, () => {
+    renderList(posts, t('posts'), state.posts, (post) =>
+      renderPost(post, state.ui.seenIds.includes(post.id), t));
+  });
+
+  const dialog = document.querySelector('dialog');
+  dialog.querySelector('a').textContent = t('read');
+  const [cross, close] = dialog.querySelectorAll('button');
+  cross.setAttribute('aria-label', t('close'));
+  close.textContent = t('close');
+
+  subscribe(state.ui, () => {
+    const id = state.ui.modalPostId;
+    if (!id) return;
+    const post = state.posts.find((item) => item.id === id);
+    dialog.querySelector('h2').textContent = post.title;
+    dialog.querySelector('[data-test="modal-body"]').textContent = post.description;
+    dialog.querySelector('a').href = post.link;
+    dialog.showModal();
+  });
+
+  subscribe(state.ui.seenIds, () => {
+    const id = state.ui.seenIds.at(-1);
+    const link = posts.querySelector(`a[data-id="${id}"]`);
+    link.dataset.seen = 'true';
+    link.classList.replace('font-bold', 'font-normal');
+  });
 
   subscribe(state.form, () => {
     const { status, error } = state.form;

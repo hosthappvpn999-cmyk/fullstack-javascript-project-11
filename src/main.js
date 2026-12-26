@@ -22,6 +22,7 @@ const state = proxy({
   form: { status: 'idle', error: null },
   feeds: [],
   posts: [],
+  ui: { seenIds: [], modalPostId: null },
 });
 
 const addPosts = (feedId, posts) => {
@@ -66,8 +67,20 @@ const handleSubmit = (event) => {
     });
 };
 
+const handlePostClick = (event) => {
+  const target = event.target.closest('[data-id]');
+  if (!target) return;
+  const { id } = target.dataset;
+  if (!state.ui.seenIds.includes(id)) state.ui.seenIds.push(id);
+  if (target.matches('button')) state.ui.modalPostId = id;
+};
+
 i18next.init({ lng: 'ru', resources: { ru } }).then((t) => {
-  const form = document.querySelector('form');
+  const form = document.querySelector('form[novalidate]');
   watch(state, form, t);
   form.addEventListener('submit', handleSubmit);
+  document.querySelector('.posts').addEventListener('click', handlePostClick);
+  document.querySelector('dialog').addEventListener('close', () => {
+    state.ui.modalPostId = null;
+  });
 });
