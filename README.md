@@ -1,5 +1,7 @@
 # RSS агрегатор
 
+[Открыть RSS-агрегатор](https://fullstack-javascript-project-11-phi-bice.vercel.app)
+
 [![hexlet-check](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions)
 [![Node CI](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions/workflows/nodejs.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions/workflows/nodejs.yml)
 
