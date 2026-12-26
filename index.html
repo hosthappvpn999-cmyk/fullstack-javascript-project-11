@@ -24,7 +24,7 @@
                 autofocus
                 required
               />
-              <button type="submit" class="rounded bg-blue-700 px-4 py-2 hover:bg-blue-800 sm:px-8">
+              <button type="submit" class="rounded bg-blue-700 px-4 py-2 hover:bg-blue-800 disabled:opacity-50 sm:px-8">
                 Добавить
               </button>
             </div>
@@ -33,6 +33,10 @@
           <p id="feedback" class="text-sm" role="status"></p>
         </div>
       </section>
+      <div class="mx-auto grid max-w-6xl gap-10 px-4 py-10 md:grid-cols-3">
+        <section class="posts md:col-span-2"></section>
+        <section class="feeds"></section>
+      </div>
     </main>
     <footer class="border-t bg-gray-100 py-3 text-center">
       created by <a class="text-blue-700 hover:underline" href="https://ru.hexlet.io/">Hexlet</a>
