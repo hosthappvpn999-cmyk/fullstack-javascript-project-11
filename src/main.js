@@ -24,7 +24,8 @@ const addPosts = (state, feedId, posts) => {
   posts.forEach((post) => {
     if (links.has(post.link)) return;
     links.add(post.link);
-    entries.push({ ...post, id: crypto.randomUUID(), feedId });
+    const id = String(state.posts.length + entries.length + 1);
+    entries.push({ ...post, id, feedId });
   });
   state.posts.unshift(...entries);
 };
@@ -36,7 +37,7 @@ const updateFeeds = (state) => {
 };
 
 const addFeed = (state, url) => {
-  const feedId = crypto.randomUUID();
+  const feedId = String(state.feeds.length + 1);
   return loadFeed(url).then(({ feed, posts }) => {
     state.feeds.unshift({ id: feedId, url, ...feed });
     addPosts(state, feedId, posts);
