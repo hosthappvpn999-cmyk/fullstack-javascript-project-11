@@ -1,8 +1,9 @@
 # RSS агрегатор
 
 [![hexlet-check](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions)
+[![Node CI](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions/workflows/nodejs.yml/badge.svg)](https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11/actions/workflows/nodejs.yml)
 
-После проекта вы сможете уверенно работать с DOM, Vite, Tailwind CSS, AJAX, валидациями и деплоить проект
+RSS-агрегатор собирает записи из разных лент в один список и обновляет его каждые пять секунд.
 
 Учебный проект Хекслета: https://ru.hexlet.io/programs/fullstack-javascript
 Как это должно работать: https://files.hexlet.app/a/n1wvjd
@@ -13,16 +14,19 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+Для запуска нужны Node.js 24, npm и Make.
 
 ```bash
 git clone https://github.com/hosthappvpn999-cmyk/fullstack-javascript-project-11.git
 cd fullstack-javascript-project-11
+make install
 ```
 
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+Запустите локальный сервер командой `make dev` и откройте адрес, который выведет Vite.
+
+Для сборки выполните `make build`. Готовые файлы появятся в каталоге `dist`.
 
 ---
 

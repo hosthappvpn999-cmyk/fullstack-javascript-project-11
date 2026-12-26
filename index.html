@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RSS агрегатор</title>
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <main class="grow">
+      <section class="bg-gray-800 px-4 py-10 text-white">
+        <div class="mx-auto max-w-3xl">
+          <h1 class="text-4xl md:text-5xl">RSS агрегатор</h1>
+          <p class="mt-2 text-xl">Начните читать RSS сегодня! Это легко, это красиво.</p>
+          <form class="mt-4" novalidate>
+            <label for="url-input" class="mb-1 block">Ссылка RSS</label>
+            <div class="flex gap-3">
+              <input
+                id="url-input"
+                name="url"
+                type="url"
+                class="min-w-0 grow rounded bg-white text-gray-900"
+                placeholder="ссылка RSS"
+                aria-label="url"
+                autofocus
+                required
+              />
+              <button type="submit" class="rounded bg-blue-700 px-4 py-2 hover:bg-blue-800 sm:px-8">
+                Добавить
+              </button>
+            </div>
+          </form>
+          <p class="mt-2 text-sm text-gray-300">Пример: https://lorem-rss.hexlet.app/feed</p>
+        </div>
+      </section>
+    </main>
+    <footer class="border-t bg-gray-100 py-3 text-center">
+      created by <a class="text-blue-700 hover:underline" href="https://ru.hexlet.io/">Hexlet</a>
+    </footer>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
