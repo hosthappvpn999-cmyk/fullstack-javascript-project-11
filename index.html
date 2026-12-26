@@ -18,9 +18,9 @@
                 id="url-input"
                 name="url"
                 type="url"
-                class="min-w-0 grow rounded bg-white text-gray-900"
+                class="min-w-0 grow rounded bg-white text-gray-900 aria-invalid:border-red-500 aria-invalid:ring-red-500"
                 placeholder="ссылка RSS"
-                aria-label="url"
+                aria-describedby="feedback"
                 autofocus
                 required
               />
@@ -30,6 +30,7 @@
             </div>
           </form>
           <p class="mt-2 text-sm text-gray-300">Пример: https://lorem-rss.hexlet.app/feed</p>
+          <p id="feedback" class="text-sm" role="status"></p>
         </div>
       </section>
     </main>
