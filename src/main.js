@@ -24,12 +24,29 @@ const state = proxy({
   posts: [],
 });
 
+const addPosts = (feedId, posts) => {
+  const links = new Set(state.posts.map((post) => post.link));
+  const entries = [];
+  posts.forEach((post) => {
+    if (links.has(post.link)) return;
+    links.add(post.link);
+    entries.push({ ...post, id: crypto.randomUUID(), feedId });
+  });
+  state.posts.unshift(...entries);
+};
+
+const updateFeeds = () => {
+  const requests = state.feeds.map(({ id, url }) =>
+    loadFeed(url).then(({ posts }) => addPosts(id, posts)));
+  return Promise.allSettled(requests).then(() => setTimeout(updateFeeds, 5000));
+};
+
 const addFeed = (url) => {
   const feedId = crypto.randomUUID();
   return loadFeed(url).then(({ feed, posts }) => {
     state.feeds.unshift({ id: feedId, url, ...feed });
-    const entries = posts.map((post) => ({ ...post, id: crypto.randomUUID(), feedId }));
-    state.posts.unshift(...entries);
+    addPosts(feedId, posts);
+    if (state.feeds.length === 1) setTimeout(updateFeeds, 5000);
   });
 };
 
@@ -37,15 +54,15 @@ const handleSubmit = (event) => {
   event.preventDefault();
   if (state.form.status === 'loading') return;
   const url = new FormData(event.currentTarget).get('url');
-  state.form = { status: 'loading', error: null };
+  Object.assign(state.form, { status: 'loading', error: null });
   validate(url, state.feeds)
     .then(addFeed)
     .then(() => {
-      state.form = { status: 'success', error: null };
+      state.form.status = 'success';
     })
     .catch((error) => {
       const key = error.message.startsWith('errors.') ? error.message : 'errors.network';
-      state.form = { status: 'failed', error: key };
+      Object.assign(state.form, { status: 'failed', error: key });
     });
 };
 

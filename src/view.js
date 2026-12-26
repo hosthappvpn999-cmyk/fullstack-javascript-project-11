@@ -43,7 +43,7 @@ export default function watch(state, form, t) {
   subscribe(state.feeds, () => renderList(feeds, t('feeds'), state.feeds, renderFeed));
   subscribe(state.posts, () => renderList(posts, t('posts'), state.posts, renderPost));
 
-  subscribe(state, () => {
+  subscribe(state.form, () => {
     const { status, error } = state.form;
     input.readOnly = status === 'loading';
     button.disabled = status === 'loading';
